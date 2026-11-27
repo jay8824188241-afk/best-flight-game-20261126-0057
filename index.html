@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Runway — a pocket flight game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-box"><span class="hud-label">ALT</span><span id="hud-alt">0</span><span class="hud-unit">ft</span></div>
+      <div class="hud-box"><span class="hud-label">SPD</span><span id="hud-spd">0</span><span class="hud-unit">kts</span></div>
+      <div class="hud-box"><span class="hud-label">HDG</span><span id="hud-hdg">000°</span></div>
+    </div>
+    <div class="hud-center">
+      <div id="hud-msg"></div>
+      <div id="hud-ring">RING <span id="hud-ring-n">0</span>/12</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-box"><span class="hud-label">THR</span><span id="hud-thr">0</span><span class="hud-unit">%</span></div>
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+      <div class="hud-box"><span class="hud-label">DIST</span><span id="hud-dist">0</span><span class="hud-unit">nm</span></div>
+    </div>
+    <div id="throttle-bar"><div id="throttle-fill"></div></div>
+    <div id="vsi"><span id="vsi-arrow">▲</span><span id="vsi-val">0</span> fpm</div>
+  </div>
+
+  <!-- Start screen -->
+  <div id="start-screen" class="overlay">
+    <h1>SKYLINE RUNWAY</h1>
+    <p class="tagline">A pocket flight game — take off, thread the rings, land her home.</p>
+    <div class="panel">
+      <h2>How to fly</h2>
+      <ul>
+        <li><b>↑ / W</b> — climb &nbsp;·&nbsp; <b>↓ / S</b> — descend</li>
+        <li><b>← → / A D</b> — bank &amp; turn</li>
+        <li><b>Shift</b> — throttle up &nbsp;·&nbsp; <b>Ctrl</b> — throttle down</li>
+        <li><b>Mouse</b> — steer (move to bank / pitch) &nbsp;·&nbsp; <b>Wheel</b> — throttle</li>
+        <li><b>C</b> — cockpit / chase camera &nbsp;·&nbsp; <b>P</b> — pause &nbsp;·&nbsp; <b>R</b> — restart</li>
+      </ul>
+      <p>Fly through all <b>12 rings</b> for the full score. Touch down gently on the
+      runway to land — anything else at ground level is a crash.</p>
+    </div>
+    <button id="start-btn">▶ &nbsp;TAKE OFF</button>
+    <p class="foot">Runs entirely offline from local files — no network, no libraries.</p>
+  </div>
+
+  <!-- Game over screen -->
+  <div id="over-screen" class="overlay hidden">
+    <h1 id="over-title">CRASHED</h1>
+    <p id="over-text"></p>
+    <div class="panel stats">
+      <div>Score <b id="over-score">0</b></div>
+      <div>Rings <b id="over-rings">0 / 12</b></div>
+      <div>Distance <b id="over-dist">0 nm</b></div>
+      <div>Flight time <b id="over-time">0:00</b></div>
+    </div>
+    <button id="again-btn">↻ &nbsp;FLY AGAIN (R)</button>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden"><h1>PAUSED</h1><p>Press P to resume.</p></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

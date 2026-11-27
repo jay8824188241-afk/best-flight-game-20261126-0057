@@ -1,0 +1,85 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0a0e1a; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color: #e8f0ff; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+#game-wrap { position: relative; width: 1280px; height: 720px; max-width: 100vw; max-height: 100vh; }
+#game { width: 100%; height: 100%; display: block; background: #79a6d2; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; font-family: "Consolas", "SF Mono", monospace; }
+.hud-left, .hud-right { position: absolute; top: 14px; display: flex; gap: 10px; }
+.hud-left { left: 14px; } .hud-right { right: 14px; }
+.hud-box {
+  background: rgba(6, 18, 32, 0.62); border: 1px solid rgba(120, 220, 255, 0.55);
+  border-radius: 6px; padding: 6px 10px; min-width: 86px; text-align: center;
+  box-shadow: 0 0 12px rgba(0, 180, 255, 0.25) inset;
+}
+.hud-label { display: block; font-size: 10px; letter-spacing: 2px; color: #7fd8ff; }
+.hud-box > span:nth-child(2) { font-size: 22px; font-weight: 700; color: #d6f6ff; }
+.hud-unit { font-size: 11px; color: #9fc6dd; margin-left: 3px; }
+.hud-center { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); text-align: center; }
+#hud-msg {
+  font-size: 20px; font-weight: 700; color: #ffe27a; min-height: 26px;
+  text-shadow: 0 0 10px rgba(255, 210, 60, 0.7);
+}
+#hud-ring {
+  display: inline-block; margin-top: 4px; font-size: 13px; letter-spacing: 1px;
+  background: rgba(6, 18, 32, 0.62); border: 1px solid rgba(120, 220, 255, 0.55);
+  border-radius: 20px; padding: 3px 12px; color: #bfeaff;
+}
+#throttle-bar {
+  position: absolute; left: 16px; bottom: 130px; width: 14px; height: 150px;
+  border: 1px solid rgba(120, 220, 255, 0.55); border-radius: 7px;
+  background: rgba(6, 18, 32, 0.55); overflow: hidden;
+}
+#throttle-fill {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 60%;
+  background: linear-gradient(to top, #19c37d, #ffe27a 70%, #ff7a5c);
+}
+#vsi {
+  position: absolute; right: 16px; bottom: 130px; font-size: 13px; color: #bfeaff;
+  background: rgba(6, 18, 32, 0.55); border: 1px solid rgba(120, 220, 255, 0.55);
+  border-radius: 6px; padding: 5px 10px;
+}
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px; text-align: center;
+  background: linear-gradient(180deg, rgba(5, 12, 26, 0.55), rgba(5, 12, 26, 0.82));
+  padding: 24px;
+}
+.overlay h1 {
+  font-size: 52px; letter-spacing: 6px; font-weight: 800;
+  background: linear-gradient(180deg, #fff, #7fd8ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 4px 24px rgba(0, 160, 255, 0.35);
+}
+.tagline { font-size: 17px; color: #cfe6ff; }
+.panel {
+  background: rgba(8, 22, 40, 0.85); border: 1px solid rgba(120, 220, 255, 0.4);
+  border-radius: 12px; padding: 18px 26px; max-width: 560px; text-align: left;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+.panel h2 { font-size: 15px; letter-spacing: 2px; color: #7fd8ff; margin-bottom: 10px; }
+.panel ul { list-style: none; }
+.panel li { font-size: 14px; line-height: 1.9; color: #dceeff; }
+.panel li b { color: #ffe27a; }
+.panel p { font-size: 14px; line-height: 1.6; color: #c4d9ec; margin-top: 10px; }
+.panel.stats { display: flex; gap: 28px; font-size: 15px; }
+.panel.stats b { color: #ffe27a; font-size: 18px; }
+button {
+  font-family: inherit; font-size: 19px; font-weight: 700; letter-spacing: 2px;
+  color: #06283d; background: linear-gradient(180deg, #9fe8ff, #38b6ff);
+  border: none; border-radius: 10px; padding: 14px 34px; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(56, 182, 255, 0.5);
+}
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(1px); }
+.foot { font-size: 12px; color: #8fb0c9; }
+#over-text { font-size: 17px; color: #dceeff; max-width: 520px; line-height: 1.6; }
+#pause-screen h1 { font-size: 40px; }
